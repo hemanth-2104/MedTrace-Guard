@@ -31,7 +31,8 @@
     "testnet:workflow": "node --env-file-if-exists=.env.amoy.local scripts/testnet-workflow.mjs",
     "testnet:read": "node --env-file-if-exists=.env.amoy.local scripts/testnet-read.mjs",
     "dev:amoy": "vite --host 127.0.0.1 --mode amoy",
-    "build:amoy": "vite build --mode amoy"
+    "build:amoy": "vite build --mode amoy",
+    "acceptance:isolated": "node scripts/acceptance-isolated.mjs"
   },
   "dependencies": {
     "ethers": "6.17.0",

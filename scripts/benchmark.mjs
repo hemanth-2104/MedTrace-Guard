@@ -1,4 +1,6 @@
-import {writeFileSync,mkdirSync} from 'node:fs';
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createEvidenceRun,median} from './evidence-run.mjs';
 import {setup,register,handoff,digest} from '../tests/helpers.mjs';
 const records=[];const gas=async(label,tx)=>{const receipt=await(await tx).wait();records.push({operation:label,gas:receipt.gasUsed.toString()});};
 for(const name of ['MedTraceBaseline','MedTraceGuard']){
@@ -35,8 +37,8 @@ const growth=[];const f=await setup();try{
  const m=f.c.connect(f.signers[1]);let lastGas;
  for(let i=1;i<=100;i++){
   const receipt=await(await m.registerBatch(`G-${i}`,'Synthetic medicine',f.now-1,f.now+864000,100,20,80,'/certificates/demo-1.json',digest)).wait();lastGas=receipt.gasUsed.toString();
-  if([10,50,100].includes(i)){const measurements=[];for(let trial=0;trial<10;trial++){const start=performance.now();await f.c.getHistory(i,0,20);measurements.push(performance.now()-start);}measurements.sort((a,b)=>a-b);growth.push({batches:i,registrationGas:lastGas,historyCallMedianMs:measurements[5],trials:10});}
+  if([10,50,100].includes(i)){const measurements=[];for(let trial=0;trial<10;trial++){const start=performance.now();await f.c.getHistory(i,0,20);measurements.push(performance.now()-start);}growth.push({batches:i,registrationGas:lastGas,historyCallMedianMs:median(measurements),historyCallSamplesMs:measurements,trials:10,historyEntries:1});}
  }
 }finally{await f.close();}
-mkdirSync('evidence',{recursive:true});const output={environment:{node:process.version,network:'Ganache in-process; Shanghai; chain 31337',compiler:'solc 0.8.30; viaIR; optimizer 200',note:'One deterministic run. Baseline has less metadata/history; gas is a design-cost comparison, not an isolated causal ablation. No mainnet USD or public-chain throughput claims.'},gas:records,scenarios,growth};
-writeFileSync('evidence/benchmark.json',JSON.stringify(output,null,2));writeFileSync('evidence/gas.csv','operation,gas\n'+records.map(r=>`${r.operation},${r.gas}`).join('\n')+'\n');console.log(output);
+const directory=await createEvidenceRun('benchmark');const output={environment:{node:process.version,network:'Ganache in-process; Shanghai; chain 31337',compiler:'solc 0.8.30; viaIR; optimizer 200',note:'One deterministic run. Baseline has less metadata/history; gas is a design-cost comparison, not an isolated causal ablation. No mainnet USD or public-chain throughput claims.'},gas:records,scenarios,growth};
+writeFileSync(join(directory,'benchmark.json'),JSON.stringify(output,null,2));writeFileSync(join(directory,'gas.csv'),'operation,gas\n'+records.map(r=>`${r.operation},${r.gas}`).join('\n')+'\n');console.log(output);console.log('Evidence directory:',directory);

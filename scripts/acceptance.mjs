@@ -1,19 +1,22 @@
 // Destructive local-only acceptance run. Supply a FRESH extracted demo's deployment.json.
+import {pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+import {createEvidenceRun} from './evidence-run.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {readLocalDeployment} from './local-files.mjs';
 import {JsonRpcProvider,Contract,ZeroAddress,sha256,toUtf8Bytes} from 'ethers';
-const deploymentPath=process.argv[2];
-if(!deploymentPath){throw new Error('Usage: node scripts/acceptance.mjs /path/to/FRESH/public/deployment.json');}
-const d=await readLocalDeployment(deploymentPath);assert.equal(d.chainId,31337);
-const provider=new JsonRpcProvider('http://127.0.0.1:8545',undefined,{cacheTimeout:-1,batchMaxCount:1});provider.pollingInterval=10;
+export async function runAcceptance(d,provider){
+assert.equal(d.chainId,31337);
 assert.equal(Number((await provider.getNetwork()).chainId),31337);
 const signers=await Promise.all(Array.from({length:8},(_,i)=>provider.getSigner(i)));
 const addresses=await Promise.all(signers.map(s=>s.getAddress()));
 const c=new Contract(d.address,d.abi,signers[0]);assert.equal(await c.batchCount(),3n,'Use a fresh seeded deployment; this run writes synthetic test records.');
 const by=i=>c.connect(signers[i]),hash=sha256(toUtf8Bytes('Acceptance synthetic certificate\n'));
 const output={network:'Ganache local',chainId:31337,address:d.address,startedAt:new Date().toISOString(),checks:[],expectedRejections:[]};
-const save=()=>{mkdirSync('evidence/acceptance-2026-10-25',{recursive:true});writeFileSync('evidence/acceptance-2026-10-25/contract-checks.json',JSON.stringify(output,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n');};
+const directory=await createEvidenceRun('acceptance');
+console.log('Evidence directory:',directory);
+const save=()=>{writeFileSync(join(directory,'contract-checks.json'),JSON.stringify(output,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n');};
 let sequence=0;
 async function now(){return Number((await provider.getBlock('latest')).timestamp);}
 async function tx(p){const receipt=await(await p).wait();assert.equal(receipt.status,1);return receipt;}
@@ -103,5 +106,16 @@ try{
  await check('H7',async()=>{await tx(by(5).acceptAdmin());assert.equal(await c.admin(),addresses[5]);await reject('H7',c,'assignRole',[addresses[6],4],'Denied');await tx(by(5).assignRole(addresses[6],4));assert.equal(await c.roleOf(addresses[6]),4n);});
  output.finishedAt=new Date().toISOString();save();
  console.log('Acceptance contract IDs:',output.checks.length,'passed:',output.checks.filter(x=>x.status==='PASS').length,'failed:',output.checks.filter(x=>x.status==='FAIL').length);
- process.exitCode=output.checks.some(x=>x.status==='FAIL')?1:0;
-}finally{provider.destroy();save();}
+ return output.checks.some(x=>x.status==='FAIL')?1:0;
+}finally{save();}
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+const deploymentPath=process.argv[2];
+if(!deploymentPath){throw new Error('Usage: node scripts/acceptance.mjs /path/to/FRESH/public/deployment.json');}
+const d=await readLocalDeployment(deploymentPath);assert.equal(d.chainId,31337);
+const rpc=new URL(d.rpcUrl);
+assert.ok(['127.0.0.1','localhost','[::1]'].includes(rpc.hostname)&&['http:','https:'].includes(rpc.protocol),'Acceptance requires a loopback RPC.');
+const provider=new JsonRpcProvider(rpc.href,undefined,{cacheTimeout:-1,batchMaxCount:1});provider.pollingInterval=10;
+try{process.exitCode=await runAcceptance(d,provider);}finally{provider.destroy();}
+}
