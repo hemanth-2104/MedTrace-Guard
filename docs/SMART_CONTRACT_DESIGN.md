@@ -105,7 +105,7 @@ The root README supplies exact dependencies, fresh-clone setup, local startup, p
 
 Run `npm ci`, `npm run verify`, `npm run check:interface`, and `npm run build:amoy` from the repository root. `npm start` starts the persistent local demonstration. `npm run benchmark` records baseline/Guard receipt gas and local read measurements. Tests use disposable in-memory chains rather than the saved user demonstration.
 
-The current automated suite has **74 passing tests** (64 non-model and 10 model tests), including six file-boundary regressions added on October 29. Earlier October 26 evidence records 68 tests and separately 75 completed software acceptance checks, including real MetaMask handoffs, public certificate verification and user-confirmed phone lookup. See [current verification](VERIFICATION.md), [publication checks](PUBLICATION_CHECKS.md) and [acceptance results](ACCEPTANCE_RESULTS.md); historical evidence remains dated. GitHub Actions repeats compilation, interface checks, automated tests, builds, and benchmarking.
+The November 29 rerun passed **84 automated tests** (74 non-model and 10 model) and **45 isolated contract acceptance checks**. The October 25–26 demonstration passed **75 acceptance checks**, including real MetaMask handoffs, public certificate verification and user-confirmed phone lookup. See [current verification](VERIFICATION.md), [publication checks](PUBLICATION_CHECKS.md) and [acceptance results](ACCEPTANCE_RESULTS.md). GitHub Actions repeats compilation, interface checks, automated tests, builds, isolated contract acceptance, and benchmarking.
 
 ## 7. Trust boundaries and limitations
 

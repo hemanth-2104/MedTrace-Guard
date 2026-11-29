@@ -137,6 +137,7 @@ The registration form calculates the file’s fingerprint; it does not automatic
 npm run verify
 npm run check:interface
 npm run build:amoy
+npm run acceptance:isolated
 npm run benchmark
 ```
 
@@ -145,13 +146,14 @@ npm run benchmark
 | `npm run verify` | Compile contracts, run automated suites, and build the frontend |
 | `npm run check:interface` | Check that the documented interface matches the implementation ABI |
 | `npm run build:amoy` | Build the frontend using Amoy configuration |
+| `npm run acceptance:isolated` | Verify 45 contract acceptance checks on an isolated chain |
 | `npm run benchmark` | Record baseline and Guard gas measurements and local read timings |
 
 Contract tests use isolated in-memory chains rather than the saved local demonstration.
 
-The **current automated suite has 74 passing tests**: 64 non-model tests and 10 model tests. Six file-boundary regressions were added on October 29; earlier October 25–26 and initial publication logs record **68 tests**. The **75 A–J acceptance checks** are a separate functional record, including actual MetaMask, Amoy and user-confirmed phone checks. See [current verification](docs/VERIFICATION.md), [publication checks](docs/PUBLICATION_CHECKS.md) and [acceptance results](docs/ACCEPTANCE_RESULTS.md) for dated evidence and limitations.
+The November 29 verification passed **84 automated tests** (74 non-model and 10 model), with zero failures or skips. The isolated acceptance runner passed **45 contract checks**. The **75 A–J acceptance checks** are the October 25–26 demonstration record and include actual MetaMask, Amoy and user-confirmed phone checks. See [current verification](docs/VERIFICATION.md), [publication checks](docs/PUBLICATION_CHECKS.md) and [acceptance results](docs/ACCEPTANCE_RESULTS.md) for dated evidence and limitations.
 
-GitHub Actions runs compilation, interface checks, automated tests, frontend builds, and benchmarking on pushes and pull requests.
+GitHub Actions runs compilation, interface checks, automated tests, frontend builds, isolated contract acceptance, and benchmarking on pushes and pull requests.
 
 The baseline provides a simpler comparison with fewer controls and less stored data. Gas differences represent the cost of the complete designs, rather than the isolated cost of one feature. Local read timings do not measure public-network throughput.
 
@@ -223,6 +225,6 @@ Configuration examples contain no signing keys. Keep private keys and recovery p
 
 ## Static analysis and security review
 
-The October 29 hardening update adds six file-boundary regression tests, bringing the current automated suite to **74 passing tests**. The dated 75-check acceptance record is a separate functional demonstration, not a security certification or a Sonar gate result. See [the security findings and corrections](docs/SONAR_REVIEW.md), [GitHub verification](https://github.com/hemanth-2104/MedTrace-Guard/actions), and the [actual Sonar quality gate](https://sonarcloud.io/dashboard?id=hemanth-2104_MedTrace-Guard).
+The October 29 hardening update added six file-boundary regression tests. The saved Sonar quality gate applies to the revision identified in the security review. See [the security findings and corrections](docs/SONAR_REVIEW.md), [GitHub verification](https://github.com/hemanth-2104/MedTrace-Guard/actions), and the [actual Sonar quality gate](https://sonarcloud.io/dashboard?id=hemanth-2104_MedTrace-Guard).
 
 Sonar verified commit `404d9d2` with a **Passed quality gate**, **0 security issues**, **0 reliability issues**, and **A/A/A ratings**. There are 82 remaining low-priority sequential-await maintainability findings. Coverage is not configured. The review includes the analysis revision, API results and dashboard screenshot.

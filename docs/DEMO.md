@@ -30,4 +30,4 @@ Use the real React + local-chain app for the blockchain walkthrough, not the lab
 
 Check that each proposal retains the sender as custodian, each acceptance clears the pending shipment, dispensing reduces quantity exactly, and a blocked action leaves state/history unchanged. Refresh to confirm persisted local state. Match the original certificate and demonstrate MISMATCH with modified bytes.
 
-See [current verification](VERIFICATION.md) for the 74-test suite and [acceptance results](ACCEPTANCE_RESULTS.md) for the separate 75-check record. To inspect or repeat the public workflow, use the [Amoy guide and receipt table](AMOY_LIVE.md). The recorded public batch is intentionally held; register a fresh valid batch for another full lifecycle.
+See [current verification](VERIFICATION.md) for the 84-test suite and [acceptance results](ACCEPTANCE_RESULTS.md) for the separate 75-check record. To inspect or repeat the public workflow, use the [Amoy guide and receipt table](AMOY_LIVE.md). The recorded public batch is intentionally held; register a fresh valid batch for another full lifecycle.

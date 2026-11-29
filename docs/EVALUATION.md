@@ -2,9 +2,9 @@
 
 ## Recorded verification
 
-The current automated suite contains **74 passing tests**: 64 contract, certificate, IPFS, wallet, workflow and file-boundary tests plus 10 independent model tests. The six file-boundary regressions were added on October 29; earlier October 25–26 and initial publication logs contain 68 tests. Test counts are separate from the **75 A–J software acceptance checks** completed on October 26.
+The November 29 verification passed **84 automated tests** (74 non-model and 10 model), with zero failures or skips. The isolated acceptance runner passed **45 contract checks**. The **75 A–J acceptance checks** are the October 25–26 demonstration record and include actual MetaMask, Amoy and user-confirmed phone checks.
 
-- [Current tests and default build](../evidence/sonar-review-2026-10-29/clean-verify.txt), [Amoy build](../evidence/sonar-review-2026-10-29/clean-build-amoy.txt), and [verification summary](VERIFICATION.md).
+- [October 29 tests and default build](../evidence/sonar-review-2026-10-29/clean-verify.txt), [October 29 Amoy build](../evidence/sonar-review-2026-10-29/clean-build-amoy.txt), and [verification summary](VERIFICATION.md).
 - [Complete acceptance results](ACCEPTANCE_RESULTS.md), including real MetaMask and user-confirmed phone lookup.
 - [Recorded Amoy demonstration and receipt hashes](AMOY_LIVE.md): chain 80002, deployment and roles, registration, both accepted handoffs, a temperature hold, and dispensing blocked without state/history changes.
 - [Public certificate retrieval](../evidence/amoy-completion-2026-10-26/gateway.json) and [dashboard MATCH](../evidence/amoy-completion-2026-10-26/public-match.ax.txt).
@@ -19,10 +19,11 @@ From the project root after installation:
 npm run verify
 npm run check:interface
 npm run build:amoy
+npm run acceptance:isolated
 npm run benchmark
 ```
 
-Tests use isolated in-memory chains. The benchmark writes fresh measurements to `evidence/benchmark.json` and `evidence/gas.csv`; retain a dated copy when comparing runs. Public-network receipts remain separate from the controlled local benchmark.
+Tests use isolated in-memory chains. Each benchmark run prints a unique `evidence/benchmark-<timestamp>-<suffix>/` directory containing `benchmark.json` and `gas.csv`. Public-network receipts remain separate from the controlled local benchmark.
 
 ## Comparison definition
 

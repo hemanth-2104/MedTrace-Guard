@@ -85,14 +85,15 @@ To replace the entire local chain, stop project processes and move `.local-chain
 npm run verify
 npm run check:interface
 npm run build:amoy
+npm run acceptance:isolated
 npm run benchmark
 ```
 
-The current suite has **74 tests**: 64 non-model tests and 10 model tests, including 200 deterministic quantity-conservation traces. `verify` compiles both contracts, runs both suites and builds the default frontend. Tests use isolated in-memory chains and do not change saved dashboard records.
+The current suite has **84 tests** across 74 non-model tests and 10 model tests, including 200 deterministic quantity-conservation traces. `verify` compiles both contracts, runs both suites and builds the default frontend. Tests use isolated in-memory chains and do not change saved dashboard records.
 
-The October 29 [verification log](../evidence/sonar-review-2026-10-29/clean-verify.txt) records 74 passing tests with no failures or skips. Earlier logs contain 68 tests, before six file-boundary regressions were added. The [75-check acceptance record](ACCEPTANCE_RESULTS.md) separately includes actual MetaMask, Amoy and user-confirmed phone checks.
+The isolated acceptance runner writes its 45 contract check results to the evidence directory printed at the end of the command. See [current verification](VERIFICATION.md) for the November rerun. The [75-check acceptance record](ACCEPTANCE_RESULTS.md) separately includes actual MetaMask, Amoy and user-confirmed phone checks.
 
-`benchmark` writes receipt gas and 10/50/100-batch local read measurements to `evidence/benchmark.json` and `evidence/gas.csv`. Timings are local observations, not public-network performance. See [evaluation methods and results](EVALUATION.md) and [verification status](VERIFICATION.md).
+`benchmark` writes `benchmark.json` and `gas.csv` to a new `evidence/benchmark-<timestamp>-<suffix>/` directory on each run. The output covers receipt gas and local read timings at 10, 50 and 100 batches. See [evaluation methods and results](EVALUATION.md) and [verification status](VERIFICATION.md).
 
 ## Manual local startup
 

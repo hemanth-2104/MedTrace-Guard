@@ -1,12 +1,12 @@
 # Completion checklist
 
-Acceptance completed October 26, 2026; automated-suite status updated October 29 (America/Phoenix).
+Acceptance completed October 26, 2026; the automated suite was rerun on November 29.
 
-**Software coverage: 75/75 checks passed, zero unresolved failures or untested IDs. J7 (actual phone QR scan) is user-confirmed. The current automated suite contains 74 tests; the dated October 26 automated run contained 68.**
+**Software coverage: 75/75 checks passed, zero unresolved failures or untested IDs. J7 (actual phone QR scan) is user-confirmed. All 84 tests in the current automated suite passed on November 29.**
 
 | Requested item | Status | Recorded evidence |
 |---|---|---|
-| Permissions, transfer, dispensing, expiry, hold, recall contract tests | PASS locally | 14 EVM contract tests; current combined suite totals 74, including isolated wallet/workflow tests and six file-boundary regressions |
+| Permissions, transfer, dispensing, expiry, hold, recall contract tests | PASS locally | The 84-test suite covers contract, wallet, workflow and file-boundary behavior. The separate isolated run passed all 45 contract checks. |
 | Manufacturer → distributor → pharmacy with recipient acceptance | PASS locally and on actual Amoy | Four successful MetaMask transaction receipts; custody stays with sender at proposal, changes only at acceptance; nonces 1 and 2, five ordered entries |
 | Held/recalled/expired batches blocked | PASS locally | 15 deliberately submitted transactions mined with reverted status: both proposal routes, both receipt stages, and dispensing for each condition; state/history unchanged |
 | Original certificate MATCH; modified file MISMATCH | PASS locally | Browser verified both against batch 4's registered digest; original fixture unchanged |
@@ -51,4 +51,8 @@ The public gateway and app again returned MATCH. `npm run verify` passed all 68 
 
 ## Current automated suite — October 29
 
-The security hardening update added six file-boundary regression tests: **64 non-model + 10 model = 74 passing tests**, zero failures/skips. Both production builds, interface validation and benchmark passed. See [the current verification log](../evidence/sonar-review-2026-10-29/clean-verify.txt) and [Sonar review](SONAR_REVIEW.md). This does not claim that historical public-wallet or phone interactions were replayed by CI.
+The security hardening update added six file-boundary regression tests: **64 non-model + 10 model = 74 passing tests**, zero failures/skips. Both production builds, interface validation and benchmark passed. See [the October 29 verification log](../evidence/sonar-review-2026-10-29/clean-verify.txt) and [Sonar review](SONAR_REVIEW.md). This does not claim that historical public-wallet or phone interactions were replayed by CI.
+
+## November 29 final review
+
+The final review passed 84 automated tests, 45 isolated contract acceptance checks, both builds and a fresh benchmark. See [the verification summary](VERIFICATION.md).

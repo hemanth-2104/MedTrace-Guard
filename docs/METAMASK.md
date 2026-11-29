@@ -31,7 +31,7 @@ Brave's actual MetaMask extension was connected and tested after the user instal
 
 Evidence: `evidence/metamask-live/proof.json`, `approved-receipt.json`, and the accompanying screenshots/accessibility snapshots. I6/I7 now pass as genuine extension checks. The 28 simulated EIP-1193 tests remain separate automated regression coverage. These local wallet checks do not establish Amoy deployment or public-network workflow success.
 
-Amoy (80002, POL) was subsequently funded and used for actual MetaMask deployment, four stakeholder-role assignments, registration, and funding transfers. See `AMOY_LIVE.md` and `evidence/amoy-live/`. The first public handoff awaits a Manufacturer test-POL top-up. Only public addresses and synthetic records were recorded; no private keys or recovery phrases were read or exported.
+Amoy (80002, POL) was subsequently funded and used for actual MetaMask deployment, four stakeholder-role assignments, registration, and funding transfers. See `AMOY_LIVE.md` and `evidence/amoy-live/`. After the Manufacturer received more test POL, both public handoffs and the blocked dispensing check were demonstrated. See [the completed Amoy workflow and receipts](AMOY_LIVE.md). Only public addresses and synthetic records were recorded; no private keys or recovery phrases were read or exported.
 
 ## User-run extension acceptance
 
